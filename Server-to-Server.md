@@ -44,13 +44,13 @@ The ingest API key is **domain-bound**: it is scoped to a single site and is onl
 
 Returns a clone configured to forward the visitor's IP (`X-Forwarded-For`) and user agent (`User-Agent`) so events are attributed to the visitor instead of your server. Always set this when you know the originating visitor.
 
-### `event(string $name, array $props = [], ?Revenue $revenue = null, ?string $url = null): void`
+### `event(string $name, array $props = [], ?Revenue $revenue = null, ?string $url = null, ?string $referrer = null): void`
 
-Sends a custom event. `$props` is an array of scalar values (cast to strings on the wire). `$revenue` attaches a monetary value. `$url` is the page URL the event is associated with.
+Sends a custom event. `$props` is an array of scalar values (cast to strings on the wire). `$revenue` attaches a monetary value. `$url` is the page URL the event is associated with. `$referrer` is the referring URL — omit it (the wire `r` key defaults to an empty string) when there is no meaningful referrer for a server-side event.
 
-### `pageview(?string $url = null): void`
+### `pageview(?string $url = null, ?string $referrer = null): void`
 
-Convenience wrapper that sends an event named `pageview` for `$url`.
+Convenience wrapper that sends an event named `pageview` for `$url`, with an optional `$referrer`.
 
 ### `strict(): self`
 
