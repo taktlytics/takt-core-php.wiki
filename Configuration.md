@@ -9,6 +9,7 @@ use Vskstudio\Takt\Mode;
 $options = new Options(
     domain: 'example.com',
     endpoint: '/api/event',
+    scriptOrigin: null,
     outbound: false,
     files: false,
     fileExtensions: [],
@@ -26,6 +27,7 @@ $options = new Options(
 | --- | --- | --- | --- |
 | `domain` | `string` | *(required)* | The registered site domain. Emitted as `data-domain`. |
 | `endpoint` | `string` | `'/api/event'` | Path/URL the browser posts events to. Emitted as `data-endpoint`. |
+| `scriptOrigin` | `?string` | `null` | First-party origin to serve the tracker + derive the endpoint from (`{origin}/api/event`) — dodge ad-blockers (`endpoint` wins over it). In `Mode::Asset` the loader `src` is also served from it (`{origin}/takt/takt.auto.js`). |
 | `outbound` | `bool` | `false` | When `true`, tracks outbound link clicks (the `outbound` token in `data-auto`). |
 | `files` | `bool` | `false` | When `true`, tracks file download clicks (the `downloads` token in `data-auto`). |
 | `fileExtensions` | `string[]` | `[]` | Restrict download tracking to these extensions, e.g. `['pdf', 'zip']` — emitted as `data-downloads-ext`. Empty keeps the tracker's default list. |
