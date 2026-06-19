@@ -11,6 +11,9 @@ $options = new Options(
     endpoint: '/api/event',
     outbound: false,
     files: false,
+    fileExtensions: [],
+    tagged: false,
+    notFound: false,
     excludeLocalhost: true,
     nonce: null,
     mode: Mode::Inline,
@@ -23,13 +26,25 @@ $options = new Options(
 | --- | --- | --- | --- |
 | `domain` | `string` | *(required)* | The registered site domain. Emitted as `data-domain`. |
 | `endpoint` | `string` | `'/api/event'` | Path/URL the browser posts events to. Emitted as `data-endpoint`. |
-| `outbound` | `bool` | `false` | When `true`, tracks outbound link clicks (`data-outbound`). |
-| `files` | `bool` | `false` | When `true`, tracks file download clicks (`data-files`). |
+| `outbound` | `bool` | `false` | When `true`, tracks outbound link clicks (the `outbound` token in `data-auto`). |
+| `files` | `bool` | `false` | When `true`, tracks file download clicks (the `downloads` token in `data-auto`). |
+| `fileExtensions` | `string[]` | `[]` | Restrict download tracking to these extensions, e.g. `['pdf', 'zip']` — emitted as `data-downloads-ext`. Empty keeps the tracker's default list. |
+| `tagged` | `bool` | `false` | When `true`, tracks elements marked in HTML with `data-takt-event` (the `tagged` token). |
+| `notFound` | `bool` | `false` | When `true`, tracks 404 pageviews (the `404` token). |
 | `excludeLocalhost` | `bool` | `true` | When `false`, emits `data-exclude-localhost="false"` so localhost traffic is also tracked. |
 | `nonce` | `?string` | `null` | CSP nonce. When set, adds a `nonce="…"` attribute to the `<script>`. |
 | `mode` | `Mode` | `Mode::Inline` | How the bundle is delivered (see below). |
 
 All properties are `readonly`.
+
+### Autocapture
+
+Autocapture is opt-in and bundled into the vendored `takt.auto.js`. Each toggle adds a token to a single `data-auto` attribute the tracker reads:
+
+- `outbound: true` — outbound link clicks (`outbound`)
+- `files: true` — download clicks (`downloads`); narrow the matched extensions with `fileExtensions: ['pdf', 'zip']`, emitted as `data-downloads-ext`
+- `tagged: true` — elements tagged in HTML with `data-takt-event` (`tagged`)
+- `notFound: true` — 404 pageviews (`404`)
 
 ### Building from an array
 
