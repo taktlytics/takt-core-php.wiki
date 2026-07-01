@@ -34,6 +34,7 @@ $options = new Options(
 | `tagged` | `bool` | `false` | When `true`, tracks elements marked in HTML with `data-takt-event` (the `tagged` token). |
 | `notFound` | `bool` | `false` | When `true`, tracks 404 pageviews (the `404` token). |
 | `excludeLocalhost` | `bool` | `true` | When `false`, emits `data-exclude-localhost="false"` so localhost traffic is also tracked. |
+| `exclude` | `string[]` | `[]` | Path prefixes never tracked (segment-bounded) — **requires `Mode::Sdk`**. Passing it in any other mode throws an `InvalidArgumentException` rather than silently dropping the paths, since the ≤ 1 kB minimal snippet cannot express it. |
 | `nonce` | `?string` | `null` | CSP nonce. When set, adds a `nonce="…"` attribute to the `<script>`. |
 | `mode` | `Mode` | `Mode::Inline` | How the bundle is delivered (see below). |
 
