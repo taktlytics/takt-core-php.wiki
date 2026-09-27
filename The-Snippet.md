@@ -36,7 +36,7 @@ Autocapture toggles (`outbound`, `files`, `tagged`, `notFound`) collapse into a 
 
 ### `Mode::Cdn`
 
-Emits a deferred loader pointing at the jsDelivr-hosted bundle (pinned to `@0.8.0`).
+Emits a deferred loader pointing at the jsDelivr-hosted bundle (pinned to `@0.9.0`).
 
 ```php
 use Vskstudio\Takt\Mode;
@@ -49,7 +49,7 @@ echo (new SnippetRenderer(new Options(
 
 ```html
 <head>
-  <script defer src="https://cdn.jsdelivr.net/npm/@vskstudio/takt-core@0.8.0/dist/takt.auto.js" data-domain="example.com" data-endpoint="https://taktlytics.com/api/event"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@vskstudio/takt-core@0.9.0/dist/takt.auto.js" data-domain="example.com" data-endpoint="https://taktlytics.com/api/event"></script>
 </head>
 ```
 
@@ -85,9 +85,11 @@ echo (new SnippetRenderer(new Options(
 
 ```html
 <head>
-  <script type="module">import{init}from"https://cdn.jsdelivr.net/npm/@vskstudio/takt-core@0.8.0/+esm";init(Object.assign({"domain":"example.com","endpoint":"https://taktlytics.com/api/event","exclude":["/app","/account"]},{scrubUrl:(u) => u.split("?")[0]}))</script>
+  <script type="module">import{init}from"https://cdn.jsdelivr.net/npm/@vskstudio/takt-core@0.9.0/+esm";init(Object.assign({"domain":"example.com","endpoint":"https://taktlytics.com/api/event","exclude":["/app","/account"]},{scrubUrl:(u) => u.split("?")[0]}))</script>
 </head>
 ```
+
+`scrubUrl` rewrites the page URL and referrer, and since `@vskstudio/takt-core@0.9.0` also the `url` prop of autocaptured outbound link clicks (`outbound: true`) and file downloads (`files: true`). A token hidden in the path of an outbound or download link is scrubbed like the page URL. The minimal snippet of the other modes only strips the query string and hash of those links.
 
 ## Nonce and CSP
 

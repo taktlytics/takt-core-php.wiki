@@ -46,7 +46,7 @@ Each advanced option defaults to `null` / `[]` ("unset" — the tracker's own de
 | `queryParams` | `string[]` | `[]` | Allowlist of query params to keep. Emitted as `data-query-params`. |
 | `respectDnt` | `?bool` | `null` | `false` stops honoring Do-Not-Track / Global Privacy Control (`data-respect-dnt="false"`). |
 | `enabled` | `?bool` | `null` | `false` = kill-switch, renders a no-op snippet (`data-enabled="false"`). |
-| `scrubUrl` | `?string` | `null` | Raw JS URL-rewrite function — **requires `Mode::Sdk`** (grafted verbatim into the page; keep it dev-controlled, never from user input). Throws in any other mode. |
+| `scrubUrl` | `?string` | `null` | Raw JS URL-rewrite function — **requires `Mode::Sdk`** (grafted verbatim into the page; keep it dev-controlled, never from user input). Throws in any other mode. Since `@vskstudio/takt-core@0.9.0` it also rewrites the `url` prop of autocaptured outbound link clicks and file downloads. |
 | `exclude` | `string[]` | `[]` | Path prefixes never tracked (segment-bounded, checked at send time) — **requires `Mode::Sdk`**. Throws in any other mode rather than silently dropping the paths, since the ≤ 1 kB minimal snippet cannot express it. |
 
 `sampleRate`, `trackQuery`, `queryParams`, `respectDnt` and `enabled` mirror to `data-*` attributes in the minimal snippet modes; `scrubUrl` and `exclude` live only in the full SDK, so they are expressible only in `Mode::Sdk` (`SnippetRenderer` throws otherwise).
@@ -95,8 +95,8 @@ enum Mode
 | Case | What it emits |
 | --- | --- |
 | `Mode::Inline` *(default)* | A `<script>` with the vendored `takt.auto.js` bundle embedded inline — no extra network request, CSP-friendly with a nonce. |
-| `Mode::Cdn` | A deferred `<script defer src>` loader pointing at the jsDelivr-hosted bundle (`https://cdn.jsdelivr.net/npm/@vskstudio/takt-core@0.8.0/dist/takt.auto.js`). |
+| `Mode::Cdn` | A deferred `<script defer src>` loader pointing at the jsDelivr-hosted bundle (`https://cdn.jsdelivr.net/npm/@vskstudio/takt-core@0.9.0/dist/takt.auto.js`). |
 | `Mode::Asset` | A deferred `<script defer src>` loader pointing at a self-hosted `/takt/takt.auto.js` (prefixed by `scriptOrigin` when set). |
-| `Mode::Sdk` | A `<script type="module">import{init}…;init({…})</script>` that boots the full SDK. The **only** mode able to express `scrubUrl` (a JS function) and `exclude`. The module loads from `{scriptOrigin}/takt/takt.esm.js` when `scriptOrigin` is set, otherwise from jsDelivr (`@vskstudio/takt-core@0.8.0/+esm`). |
+| `Mode::Sdk` | A `<script type="module">import{init}…;init({…})</script>` that boots the full SDK. The **only** mode able to express `scrubUrl` (a JS function) and `exclude`. The module loads from `{scriptOrigin}/takt/takt.esm.js` when `scriptOrigin` is set, otherwise from jsDelivr (`@vskstudio/takt-core@0.9.0/+esm`). |
 
 See [[The Snippet|The-Snippet]] for rendered output of each mode.
