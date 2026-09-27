@@ -46,7 +46,7 @@ Each advanced option defaults to `null` / `[]` ("unset" — the tracker's own de
 | `queryParams` | `string[]` | `[]` | Allowlist of query params to keep. Emitted as `data-query-params`. |
 | `respectDnt` | `?bool` | `null` | `false` stops honoring Do-Not-Track / Global Privacy Control (`data-respect-dnt="false"`). |
 | `enabled` | `?bool` | `null` | `false` = kill-switch, renders a no-op snippet (`data-enabled="false"`). |
-| `scrubUrl` | `?string` | `null` | Raw JS URL-rewrite function — **requires `Mode::Sdk`** (grafted verbatim into the page; keep it dev-controlled, never from user input). Throws in any other mode. Since `@vskstudio/takt-core@0.9.0` it also rewrites the `url` prop of autocaptured outbound link clicks and file downloads. |
+| `scrubUrl` | `?string` | `null` | Raw JS URL-rewrite function. **Requires `Mode::Sdk`** (grafted verbatim into the page; keep it dev-controlled, never from user input). Throws in any other mode. Since `@vskstudio/takt-core@0.9.0` it also rewrites the `url` prop of autocaptured outbound link clicks and file downloads. |
 | `exclude` | `string[]` | `[]` | Path prefixes never tracked (segment-bounded, checked at send time) — **requires `Mode::Sdk`**. Throws in any other mode rather than silently dropping the paths, since the ≤ 1 kB minimal snippet cannot express it. |
 
 `sampleRate`, `trackQuery`, `queryParams`, `respectDnt` and `enabled` mirror to `data-*` attributes in the minimal snippet modes; `scrubUrl` and `exclude` live only in the full SDK, so they are expressible only in `Mode::Sdk` (`SnippetRenderer` throws otherwise).
